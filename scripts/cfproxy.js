@@ -35,7 +35,10 @@ async function handleRequest(request) {
         }
 
         // 处理 user content 的请求
-        if (url.hostname.includes(GITHUB_USER_CONTENT_HOST)) {
+        if (
+            url.hostname === GITHUB_USER_CONTENT_HOST ||
+            url.hostname.endsWith(`.${GITHUB_USER_CONTENT_HOST}`)
+        ) {
             newUrl = new URL(
                 url.pathname,
                 `https://${GITHUB_USER_CONTENT_HOST}`
